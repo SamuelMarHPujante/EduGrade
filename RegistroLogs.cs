@@ -1,6 +1,7 @@
 ﻿using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -42,9 +43,17 @@ namespace EduGrade
         public static void RegistrarEnLog(string registro, string destino = Globales._logUsuario)
         {
             DateTime fechaYHora = DateTime.Now;
-            using (StreamWriter registroLog = new StreamWriter(destino, true))
+            Directory.CreateDirectory(destino);
+            try
             {
-                registroLog.WriteLine($"{fechaYHora} [Nota] \t{registro}");
+                using (StreamWriter registroLog = new StreamWriter(destino, true))
+                {
+                    registroLog.WriteLine($"{fechaYHora} [Nota] \t{registro}");
+                }
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                Debug.WriteLine("Error de permiso: " + ex.Message);
             }
         }
     }
